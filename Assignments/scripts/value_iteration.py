@@ -127,6 +127,19 @@ class GridWorldMDP:
             return (nr, nc)
         return state
 
+    def step(self, state, action):
+        """
+        Sample a single transition (state, action) -> (next_state, reward).
+
+        Used by model-free agents (e.g. Monte Carlo) that interact with the
+        environment without accessing the underlying transition probabilities.
+        """
+        transitions = self.get_transitions(state, action)
+        probs = [t[0] for t in transitions]
+        idx = np.random.choice(len(transitions), p=probs)
+        _, next_state, reward = transitions[idx]
+        return next_state, reward
+
 
 # ---------------------------------------------------------------------------
 # ValueIteration
