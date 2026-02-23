@@ -6,7 +6,7 @@ import numpy as np
 from matplotlib.colors import Normalize
 from matplotlib.cm import ScalarMappable
 
-from value_iteration import GridWorldMDP, plot_values_and_policy
+from value_iteration import plot_values_and_policy
 
 
 # ---------------------------------------------------------------------------
@@ -19,14 +19,14 @@ class MCM:
     Monte Carlo Methods agent for solving GridWorld.
 
     Implements First-Visit MC Control with an ε-greedy behaviour policy.
-    The agent does **not** access the MDP transition probabilities; it only
-    interacts with the environment through ``env.step()``, ``env.get_actions()``,
-    and ``env.is_terminal()``.
+    The agent does not access the MDP transition probabilities; it only
+    interacts with the environment through `env.step()`, `env.get_actions()`,
+    and `env.is_terminal()`.
 
     Convergence criterion (no fixed episode count):
-        A sliding window of the last ``patience`` max-|ΔQ| values is kept.
-        Training stops once the **average** of that window falls below
-        ``threshold`` and at least ``min_episodes`` episodes have been run.
+        A sliding window of the last `patience` max-|ΔQ| values is kept.
+        Training stops once the average of that window falls below
+        `threshold` and at least `min_episodes` episodes have been run.
         This smooths out the high variance of individual MC returns and makes
         the stopping rule adaptive to the problem.
 
@@ -103,7 +103,7 @@ class MCM:
     # ------------------------------------------------------------------
 
     def _epsilon_greedy(self, state):
-        """Return an epsilon-greedy action for *state*."""
+        """Return an epsilon-greedy action for state."""
         actions = self.env.get_actions(state)
         if not actions:
             return None
@@ -138,7 +138,7 @@ class MCM:
 
     def _update(self, episode):
         """
-        Apply first-visit MC update from *episode*.
+        Apply first-visit MC update from episode.
 
         Returns
         -------
