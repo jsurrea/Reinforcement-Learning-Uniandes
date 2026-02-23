@@ -1,14 +1,10 @@
-import sys
-import os
-
-sys.path.insert(0, os.path.dirname(__file__))
-
-from value_iteration import GridWorldMDP, ValueIteration, plot_values_and_policy
+from value_iteration import ValueIteration
 
 
 # ---------------------------------------------------------------------------
 # Independent functions required by the assignment
 # ---------------------------------------------------------------------------
+
 
 def policy_evaluation(mdp, policy, discount, theta=1e-6, max_iter=1000):
     """
@@ -119,12 +115,13 @@ def policy_iteration(mdp, discount, max_iter=100):
 # PolicyIteration agent (extends ValueIteration interface)
 # ---------------------------------------------------------------------------
 
+
 class PolicyIteration(ValueIteration):
     """
     Policy Iteration agent for solving MDPs.
 
     Extends the ValueIteration interface so helper functions such as
-    plot_values_and_policy work seamlessly with both agents.
+    plot_values_and_policy work great with both agents.
 
     The heavy lifting is done by the independent functions
     policy_evaluation() and policy_iteration() defined above.
@@ -140,8 +137,6 @@ class PolicyIteration(ValueIteration):
     """
 
     def __init__(self, mdp, discount=0.9, iterations=100):
-        # Store parameters WITHOUT calling super().__init__ to avoid
-        # running value_iteration prematurely
         self.mdp = mdp
         self.discount = discount
         self.iterations = iterations

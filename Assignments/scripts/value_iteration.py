@@ -1,6 +1,5 @@
 import numpy as np
 import matplotlib.pyplot as plt
-import matplotlib.patches as mpatches
 from matplotlib.colors import Normalize
 from matplotlib.cm import ScalarMappable
 
@@ -28,16 +27,16 @@ class GridWorldMDP:
     """
 
     _ACTION_DELTAS = {
-        'up':    (-1,  0),
-        'down':  ( 1,  0),
-        'left':  ( 0, -1),
-        'right': ( 0,  1),
+        "up": (-1, 0),
+        "down": (1, 0),
+        "left": (0, -1),
+        "right": (0, 1),
     }
     _PERPENDICULAR = {
-        'up':    ('left', 'right'),
-        'down':  ('left', 'right'),
-        'left':  ('up',   'down'),
-        'right': ('up',   'down'),
+        "up": ("left", "right"),
+        "down": ("left", "right"),
+        "left": ("up", "down"),
+        "right": ("up", "down"),
     }
 
     def __init__(self, board, living_reward=0.0, noise=0.2):
@@ -50,7 +49,7 @@ class GridWorldMDP:
         self.initial_state = None
         for i in range(self.nrows):
             for j in range(self.ncols):
-                if board[i][j] == 'S':
+                if board[i][j] == "S":
                     self.initial_state = (i, j)
 
     # ------------------------------------------------------------------
@@ -63,24 +62,24 @@ class GridWorldMDP:
             (i, j)
             for i in range(self.nrows)
             for j in range(self.ncols)
-            if self.board[i][j] != '#'
+            if self.board[i][j] != "#"
         ]
 
     def get_actions(self, state):
         """Return available actions for *state*."""
         row, col = state
         cell = self.board[row][col]
-        if cell == '#':
+        if cell == "#":
             return []
         if self.is_terminal(state):
-            return ['exit']
-        return ['up', 'down', 'left', 'right']
+            return ["exit"]
+        return ["up", "down", "left", "right"]
 
     def is_terminal(self, state):
         """Return True iff *state* is a terminal (absorbing) state."""
         row, col = state
         cell = self.board[row][col]
-        return cell not in (' ', 'S', '#')
+        return cell not in (" ", "S", "#")
 
     def get_transitions(self, state, action):
         """
@@ -89,7 +88,7 @@ class GridWorldMDP:
         For the 'exit' action at terminal states the full terminal reward is
         returned with probability 1.
         """
-        if action == 'exit':
+        if action == "exit":
             row, col = state
             reward = float(self.board[row][col])
             return [(1.0, state, reward)]
@@ -100,9 +99,9 @@ class GridWorldMDP:
         perp_prob = self.noise / 2.0
 
         for move, prob in [
-            (action,                          intended_prob),
-            (self._PERPENDICULAR[action][0],  perp_prob),
-            (self._PERPENDICULAR[action][1],  perp_prob),
+            (action, intended_prob),
+            (self._PERPENDICULAR[action][0], perp_prob),
+            (self._PERPENDICULAR[action][1], perp_prob),
         ]:
             ns = self._next_state(state, move)
             landing[ns] = landing.get(ns, 0.0) + prob
@@ -111,7 +110,7 @@ class GridWorldMDP:
         for ns, prob in landing.items():
             r, c = ns
             cell = self.board[r][c]
-            reward = float(cell) if cell not in (' ', 'S', '#') else self.living_reward
+            reward = float(cell) if cell not in (" ", "S", "#") else self.living_reward
             result.append((prob, ns, reward))
         return result
 
@@ -124,8 +123,7 @@ class GridWorldMDP:
         row, col = state
         dr, dc = self._ACTION_DELTAS[action]
         nr, nc = row + dr, col + dc
-        if (0 <= nr < self.nrows and 0 <= nc < self.ncols
-                and self.board[nr][nc] != '#'):
+        if 0 <= nr < self.nrows and 0 <= nc < self.ncols and self.board[nr][nc] != "#":
             return (nr, nc)
         return state
 
@@ -133,6 +131,7 @@ class GridWorldMDP:
 # ---------------------------------------------------------------------------
 # ValueIteration
 # ---------------------------------------------------------------------------
+
 
 class ValueIteration:
     """
@@ -220,14 +219,14 @@ class ValueIteration:
 # ---------------------------------------------------------------------------
 
 _ARROW = {
-    'up':    (0,     0.32),
-    'down':  (0,    -0.32),
-    'left':  (-0.32, 0),
-    'right': (0.32,  0),
+    "up": (0, 0.32),
+    "down": (0, -0.32),
+    "left": (-0.32, 0),
+    "right": (0.32, 0),
 }
 
 
-def plot_values_and_policy(mdp, agent, title='Value Iteration', ax=None):
+def plot_values_and_policy(mdp, agent, title="Value Iteration", ax=None):
     """
     Draw a heatmap of state values with policy arrows overlaid.
 
@@ -245,7 +244,7 @@ def plot_values_and_policy(mdp, agent, title='Value Iteration', ax=None):
     values = np.full((mdp.nrows, mdp.ncols), np.nan)
     for i in range(mdp.nrows):
         for j in range(mdp.ncols):
-            if mdp.board[i][j] != '#':
+            if mdp.board[i][j] != "#":
                 values[i][j] = agent.get_value((i, j))
 
     vmin = np.nanmin(values)
@@ -260,29 +259,46 @@ def plot_values_and_policy(mdp, agent, title='Value Iteration', ax=None):
         for j in range(mdp.ncols):
             cell = mdp.board[i][j]
             y = mdp.nrows - 1 - i
-            if cell == '#':
-                ax.add_patch(plt.Rectangle((j, y), 1, 1, color='black'))
+            if cell == "#":
+                ax.add_patch(plt.Rectangle((j, y), 1, 1, color="black"))
                 continue
             v = values[i][j]
-            color = cmap(norm(v)) if not np.isnan(v) else 'lightgrey'
-            ax.add_patch(plt.Rectangle((j, y), 1, 1, color=color, ec='grey', lw=0.8))
+            color = cmap(norm(v)) if not np.isnan(v) else "lightgrey"
+            ax.add_patch(plt.Rectangle((j, y), 1, 1, color=color, ec="grey", lw=0.8))
             # Value text
             brightness = 0.299 * color[0] + 0.587 * color[1] + 0.114 * color[2]
-            txt_color = 'black' if brightness > 0.5 else 'white'
-            ax.text(j + 0.5, y + 0.5, f'{v:.2f}',
-                    ha='center', va='center', fontsize=8, color=txt_color)
+            txt_color = "black" if brightness > 0.5 else "white"
+            ax.text(
+                j + 0.5,
+                y + 0.5,
+                f"{v:.2f}",
+                ha="center",
+                va="center",
+                fontsize=8,
+                color=txt_color,
+            )
             # Policy arrow
             if not mdp.is_terminal((i, j)):
                 action = agent.get_policy((i, j))
                 if action and action in _ARROW:
                     dx, dy = _ARROW[action]
-                    ax.annotate('', xy=(j + 0.5 + dx, y + 0.5 + dy),
-                                xytext=(j + 0.5, y + 0.5),
-                                arrowprops=dict(arrowstyle='->', color='navy', lw=1.5))
+                    ax.annotate(
+                        "",
+                        xy=(j + 0.5 + dx, y + 0.5 + dy),
+                        xytext=(j + 0.5, y + 0.5),
+                        arrowprops=dict(arrowstyle="->", color="navy", lw=1.5),
+                    )
             else:
-                ax.text(j + 0.5, y + 0.22,
-                        f'R={cell}', ha='center', va='center',
-                        fontsize=7, color='darkblue', style='italic')
+                ax.text(
+                    j + 0.5,
+                    y + 0.22,
+                    f"R={cell}",
+                    ha="center",
+                    va="center",
+                    fontsize=7,
+                    color="darkblue",
+                    style="italic",
+                )
 
     ax.set_xlim(0, mdp.ncols)
     ax.set_ylim(0, mdp.nrows)
@@ -320,7 +336,7 @@ def plot_convergence(mdp, discount=0.9, max_iterations=50):
             if not actions:
                 new_values[state] = 0.0
                 continue
-            best = float('-inf')
+            best = float("-inf")
             for action in actions:
                 q = sum(
                     p * (r + discount * values.get(ns, 0.0))
@@ -336,11 +352,11 @@ def plot_convergence(mdp, discount=0.9, max_iterations=50):
             break
 
     plt.figure(figsize=(7, 4))
-    plt.plot(range(1, len(deltas) + 1), deltas, marker='o', linewidth=1.5)
-    plt.xlabel('Iteration')
-    plt.ylabel('Max |DeltaV|')
-    plt.title(f'Value Iteration Convergence (gamma={discount})')
-    plt.yscale('log')
+    plt.plot(range(1, len(deltas) + 1), deltas, marker="o", linewidth=1.5)
+    plt.xlabel("Iteration")
+    plt.ylabel("Max |DeltaV|")
+    plt.title(f"Value Iteration Convergence (gamma={discount})")
+    plt.yscale("log")
     plt.grid(True, alpha=0.4)
     plt.tight_layout()
     plt.show()

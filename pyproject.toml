@@ -1,0 +1,9 @@
+[project]
+name = "reinforcement-learning-uniandes"
+version = "1.0.0"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "matplotlib>=3.10.8",
+    "numpy>=2.4.2",
+]
