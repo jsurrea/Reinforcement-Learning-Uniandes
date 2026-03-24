@@ -6,7 +6,10 @@ import numpy as np
 from matplotlib.colors import Normalize
 from matplotlib.cm import ScalarMappable
 
-from value_iteration import plot_values_and_policy
+try:
+    from value_iteration import plot_values_and_policy
+except ImportError:
+    from scripts.value_iteration import plot_values_and_policy
 
 
 # ---------------------------------------------------------------------------

@@ -1,4 +1,7 @@
-from value_iteration import ValueIteration
+try:
+    from value_iteration import ValueIteration
+except ImportError:
+    from scripts.value_iteration import ValueIteration
 
 
 # ---------------------------------------------------------------------------
