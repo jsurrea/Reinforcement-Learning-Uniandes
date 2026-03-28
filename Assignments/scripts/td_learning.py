@@ -1,15 +1,9 @@
 import random
-from collections import deque
 
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.colors import Normalize
-from matplotlib.cm import ScalarMappable
 
-try:
-    from value_iteration import GridWorldMDP, plot_values_and_policy
-except ImportError:
-    from scripts.value_iteration import GridWorldMDP, plot_values_and_policy
+from value_iteration import GridWorldMDP, plot_values_and_policy
 
 
 # ---------------------------------------------------------------------------
@@ -59,9 +53,7 @@ class AsymmetricGridWorld(GridWorldMDP):
         for ns, prob in landing.items():
             r, c = ns
             cell = self.board[r][c]
-            reward = (
-                float(cell) if cell not in (" ", "S", "#") else self.living_reward
-            )
+            reward = float(cell) if cell not in (" ", "S", "#") else self.living_reward
             result.append((prob, ns, reward))
         return result
 
@@ -166,9 +158,7 @@ class TDLearning:
 
     def _evaluate_policy(self, n_episodes):
         """Run n_episodes under current policy, updating V(s) with TD(0)."""
-        non_terminal = [
-            s for s in self.env.get_states() if not self.env.is_terminal(s)
-        ]
+        non_terminal = [s for s in self.env.get_states() if not self.env.is_terminal(s)]
 
         for _ in range(n_episodes):
             state = random.choice(non_terminal)
@@ -345,16 +335,15 @@ def plot_policy_evolution(td_agent, mdp, title="Policy Evolution per Round"):
     if n_rounds == 0:
         return
 
-    non_terminal = sorted(
-        [s for s in mdp.get_states() if not mdp.is_terminal(s)]
-    )
+    non_terminal = sorted([s for s in mdp.get_states() if not mdp.is_terminal(s)])
 
     changes = []
     for i in range(1, n_rounds):
         diff = sum(
             1
             for s in non_terminal
-            if td_agent.policy_history[i].get(s) != td_agent.policy_history[i - 1].get(s)
+            if td_agent.policy_history[i].get(s)
+            != td_agent.policy_history[i - 1].get(s)
         )
         changes.append(diff)
 

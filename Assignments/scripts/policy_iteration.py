@@ -1,8 +1,4 @@
-try:
-    from value_iteration import ValueIteration
-except ImportError:
-    from scripts.value_iteration import ValueIteration
-
+from value_iteration import ValueIteration
 
 # ---------------------------------------------------------------------------
 # Independent functions required by the assignment

@@ -1,15 +1,9 @@
 import random
-from collections import deque
 
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import Normalize
 from matplotlib.cm import ScalarMappable
-
-try:
-    from value_iteration import plot_values_and_policy
-except ImportError:
-    from scripts.value_iteration import plot_values_and_policy
 
 
 # ---------------------------------------------------------------------------
@@ -93,9 +87,7 @@ class SARSA:
             q_next = self.Q[state2][action2]
 
         old_q = self.Q[state1][action1]
-        new_q = (1.0 - self.alpha) * old_q + self.alpha * (
-            reward + self.gamma * q_next
-        )
+        new_q = (1.0 - self.alpha) * old_q + self.alpha * (reward + self.gamma * q_next)
         self.Q[state1][action1] = new_q
 
     # ------------------------------------------------------------------
@@ -163,7 +155,9 @@ class CliffWalkEnv:
                 if (i, j) == self.start:
                     row.append("S")
                 elif (i, j) == self.goal:
-                    row.append("0")  # terminal with reward 0 (actual reward is step-based)
+                    row.append(
+                        "0"
+                    )  # terminal with reward 0 (actual reward is step-based)
                 elif (i, j) in self.cliff:
                     row.append("-100")
                 else:
@@ -426,8 +420,14 @@ def plot_cliff_path(env, agent, max_steps=100, title="Greedy Path on Cliff Walk"
                     plt.Rectangle((j, y), 1, 1, color="darkred", ec="grey", lw=0.8)
                 )
                 ax.text(
-                    j + 0.5, y + 0.5, "Cliff", ha="center", va="center",
-                    fontsize=6, color="white", fontweight="bold",
+                    j + 0.5,
+                    y + 0.5,
+                    "Cliff",
+                    ha="center",
+                    va="center",
+                    fontsize=6,
+                    color="white",
+                    fontweight="bold",
                 )
             elif (i, j) == env.start:
                 ax.add_patch(
@@ -516,22 +516,30 @@ def plot_cliff_values(env, agent, title="Cliff Walk Q-Values"):
                     plt.Rectangle((j, y), 1, 1, color="darkred", ec="grey", lw=0.8)
                 )
                 ax.text(
-                    j + 0.5, y + 0.5, "Cliff", ha="center", va="center",
-                    fontsize=5, color="white",
+                    j + 0.5,
+                    y + 0.5,
+                    "Cliff",
+                    ha="center",
+                    va="center",
+                    fontsize=5,
+                    color="white",
                 )
                 continue
 
             v = agent.get_value((i, j))
             color = cmap(norm(v))
-            ax.add_patch(
-                plt.Rectangle((j, y), 1, 1, color=color, ec="grey", lw=0.8)
-            )
+            ax.add_patch(plt.Rectangle((j, y), 1, 1, color=color, ec="grey", lw=0.8))
 
             brightness = 0.299 * color[0] + 0.587 * color[1] + 0.114 * color[2]
             txt_color = "black" if brightness > 0.5 else "white"
             ax.text(
-                j + 0.5, y + 0.5, f"{v:.1f}", ha="center", va="center",
-                fontsize=6, color=txt_color,
+                j + 0.5,
+                y + 0.5,
+                f"{v:.1f}",
+                ha="center",
+                va="center",
+                fontsize=6,
+                color=txt_color,
             )
 
             if not env.is_terminal((i, j)):

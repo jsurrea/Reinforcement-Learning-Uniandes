@@ -6,10 +6,7 @@ import numpy as np
 from matplotlib.colors import Normalize
 from matplotlib.cm import ScalarMappable
 
-try:
-    from value_iteration import plot_values_and_policy
-except ImportError:
-    from scripts.value_iteration import plot_values_and_policy
+from value_iteration import plot_values_and_policy
 
 
 # ---------------------------------------------------------------------------
@@ -120,9 +117,7 @@ class MCM:
 
         Returns list of (state, action, reward) tuples.
         """
-        non_terminal = [
-            s for s in self.env.get_states() if not self.env.is_terminal(s)
-        ]
+        non_terminal = [s for s in self.env.get_states() if not self.env.is_terminal(s)]
         state = random.choice(non_terminal)
 
         episode = []
@@ -244,15 +239,26 @@ def plot_delta_history(mcm_agent, title="MCM Convergence", ax=None, color="steel
         fig, ax = plt.subplots(figsize=(8, 4))
 
     history = np.array(mcm_agent.delta_history)
-    ax.plot(range(1, len(history) + 1), history,
-            linewidth=0.5, color=color, alpha=0.4, label="max |ΔQ| per episode")
+    ax.plot(
+        range(1, len(history) + 1),
+        history,
+        linewidth=0.5,
+        color=color,
+        alpha=0.4,
+        label="max |ΔQ| per episode",
+    )
 
     # Rolling average with window = patience
     w = mcm_agent.patience
     if len(history) >= w:
         rolling = np.convolve(history, np.ones(w) / w, mode="valid")
-        ax.plot(range(w, len(history) + 1), rolling,
-                linewidth=1.8, color="darkorange", label=f"rolling mean (w={w})")
+        ax.plot(
+            range(w, len(history) + 1),
+            rolling,
+            linewidth=1.8,
+            color="darkorange",
+            label=f"rolling mean (w={w})",
+        )
 
     ax.axhline(
         mcm_agent.threshold,
@@ -316,12 +322,15 @@ def compare_values_heatmap(
                 continue
             v = diff[i][j]
             color = cmap(norm(v)) if not np.isnan(v) else "lightgrey"
-            ax.add_patch(
-                plt.Rectangle((j, y), 1, 1, color=color, ec="grey", lw=0.8)
-            )
+            ax.add_patch(plt.Rectangle((j, y), 1, 1, color=color, ec="grey", lw=0.8))
             ax.text(
-                j + 0.5, y + 0.5, f"{v:.2f}", ha="center", va="center",
-                fontsize=8, color="black"
+                j + 0.5,
+                y + 0.5,
+                f"{v:.2f}",
+                ha="center",
+                va="center",
+                fontsize=8,
+                color="black",
             )
 
     ax.set_xlim(0, mdp.ncols)

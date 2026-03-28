@@ -59,6 +59,14 @@
   - Specific numbers from execution
   - Theoretical explanation of WHY
 
+### 6. Each assignment notebook must only use its own scripts (NO cross-assignment imports)
+
+**Rule:** Notebooks must NOT import scripts from previous assignments. Each assignment is submitted independently, so its notebook must be self-contained with only its own scripts.
+- Assignment 5 (SARSA) → only use `scripts.sarsa_agent` (and `scripts.td_learning` if needed)
+- Assignment 6 (Q-Learning) → only use its own Q-learning scripts
+- If shared functionality is needed (e.g., GridWorldMDP, visualization helpers), duplicate or re-implement it in the assignment's own script files
+- Never import from `value_iteration`, `policy_iteration`, `mcm`, etc. in later assignments
+
 ## Technical Notes
 
 ### Import Pattern for Scripts
